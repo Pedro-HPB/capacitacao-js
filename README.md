@@ -352,7 +352,17 @@ Os projetos serão avaliados com base em:
 
 ---
 
-# 10. Desafios Extras (Opcional)
+# 10. Execução do projeto
+
+É necessário executar o projeto em algum servidor por causo do uso de módulos do JS.
+
+Utilize a extensão _Live Server_.
+
+![alt text](live_server.png)
+
+---
+
+# 11. Desafios Extras (Opcional)
 
 Para alunos que desejarem aprofundar a solução:
 
@@ -369,7 +379,7 @@ Estes desafios extras **não serão avaliados**, logo faça após o final do pro
 
 ---
 
-# 11. Entrega
+# 12. Entrega
 
 A entrega deverá conter:
 
@@ -379,7 +389,7 @@ A entrega deverá conter:
 
 ---
 
-# 12. Objetivo Pedagógico
+# 13. Objetivo Pedagógico
 
 Este projeto tem como finalidade consolidar conhecimentos fundamentais de **JavaScript moderno**, incluindo:
 
