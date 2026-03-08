@@ -3,4 +3,4 @@
 const URL_API =
   "https://69ac5d0a9ca639a5217ecd0b.mockapi.io/capacitacaojs/projetos";
 
-export default function buscarProjetos() {}
+export default async function buscarProjetos() {}

@@ -11,7 +11,7 @@ export default function renderizarProjetos(listaProjetos) {
   });
 }
 
-export function criarCardProjeto(projeto) {
+function criarCardProjeto(projeto) {
   const card = document.createElement("div");
   card.classList.add("projeto");
   card.id = `projeto-${projeto.id}`;
@@ -31,12 +31,11 @@ export function criarCardProjeto(projeto) {
   fim.textContent = "Término: " + projeto.dataFim.toLocaleDateString();
 
   const barra = document.createElement("div");
-  barra.style.width = Math.min(projeto.progresso, 100) + "%";
   barra.classList.add("barra");
 
   const progresso = document.createElement("div");
   progresso.classList.add("progresso");
-  progresso.style.width = projeto.progresso + "%";
+  progresso.style.width = Math.min(projeto.progresso, 100) + "%";
 
   barra.appendChild(progresso);
 
