@@ -52,14 +52,16 @@ async function buscarProjetos() {
 function converterParaProjetos(dados) {
   return dados
     .filter(item => validarDadosProjeto(item)) // Filtra itens válidos
-    .map(item => new Projeto({
-      id: item.id,
-      nome: item.nome,
-      progresso: item.progresso,
-      prazo: item.prazo,
-      dataInicio: item.dataInicio,
-      dataTerminio: item.dataTerminio
-    }));
+     .map(item => new Projeto({
+        id: item.id,
+         nome: item.nome,
+         progresso: item.progresso,
+        prazo: item.prazo || 0,
+        dataInicio: item.dataInicio,
+        dataTerminio: item.dataTerminio,
+        dataFim: item.dataFim,
+        finalizado: item.finalizado || false
+      }));
 }
 
 /**
@@ -69,7 +71,7 @@ function converterParaProjetos(dados) {
  * @returns {boolean} True se o objeto é válido
  */
 function validarDadosProjeto(item) {
-  const camposObrigatorios = ["id", "nome", "progresso", "prazo"];
+  const camposObrigatorios = ["id", "nome", "progresso"];
   
   const valido = camposObrigatorios.every(campo => item.hasOwnProperty(campo));
   
