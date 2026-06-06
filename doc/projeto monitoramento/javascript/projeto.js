@@ -4,14 +4,16 @@
  */
 
 class Projeto {
-  constructor({ id, nome, progresso, prazo, dataInicio, dataTerminio }) {
+  constructor({ id, nome, progresso, prazo, dataInicio, dataTerminio, dataFim, finalizado }) {
     this.id = id;
     this.nome = nome;
     this.progresso = Number(progresso) || 0;
     this.prazo = Number(prazo) || 0;
     this.dataInicio = dataInicio ? new Date(dataInicio) : new Date();
-    this.dataTerminio = dataTerminio ? new Date(dataTerminio) : null;
+    this.dataTerminio = (dataTerminio || dataFim) ? new Date(dataTerminio || dataFim) : null;
 
+    this.concluido = finalizado || this.progresso >= 100;
+   
     // Estado interno
     this.concluido = this.progresso >= 100;
     this.emRisco = false;
@@ -74,7 +76,7 @@ class Projeto {
     }
 
     const atrasado = this.progresso < this.progressoEsperado - 20;
-    const prazoUrgente = this.diasRestantes <= 3 && this.progresso < 90;
+    const prazoUrgente = this.dataTerminio && this.diasRestantes <= 3 && this.progresso < 90;
 
     this.emRisco = atrasado || prazoUrgente;
     return this.emRisco;
